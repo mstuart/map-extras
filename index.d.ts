@@ -35,6 +35,10 @@ filterEntries(map, value => value > 1);
 //=> Map { 'b' => 2, 'c' => 3 }
 ```
 */
+export function filterEntries<K, V, S extends V>(
+  map: ReadonlyMap<K, V>,
+  shouldKeep: (value: V, key: K) => value is S
+): Map<K, S>;
 export function filterEntries<K, V>(
   map: ReadonlyMap<K, V>,
   shouldKeep: (value: V, key: K) => boolean
