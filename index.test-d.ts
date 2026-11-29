@@ -18,6 +18,13 @@ const numberMap = new Map([
 expectType<Map<string, number>>(mapValues(numberMap, (value) => value * 2));
 expectType<Map<string, string>>(mapValues(numberMap, (value) => `v${value}`));
 expectType<Map<string, number>>(filterEntries(numberMap, (value) => value > 1));
+const mixedValues = new Map<string, number | undefined>([
+  ["a", 1],
+  ["b", undefined],
+]);
+expectType<Map<string, number>>(
+  filterEntries(mixedValues, (value): value is number => value !== undefined)
+);
 expectType<Map<string, number>>(mergeMap(numberMap, new Map([["c", 3]])));
 expectType<Map<number, string>>(invertMap(numberMap));
 const groupFunction = (x: number): string => (x > 1 ? "big" : "small");
