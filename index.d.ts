@@ -71,6 +71,8 @@ export function mergeMap<Maps extends readonly ReadonlyMap<unknown, unknown>[]>(
 /**
 Create a new Map with keys and values swapped.
 
+If multiple keys share a value, the last key encountered wins.
+
 @param map - The input Map.
 @returns A new Map with keys and values inverted.
 
