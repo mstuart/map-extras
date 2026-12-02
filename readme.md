@@ -59,7 +59,9 @@ Returns a new Map merging all maps. Later maps override earlier ones.
 
 ### invertMap(map)
 
-Returns a new Map with keys and values swapped.
+Returns a new Map with keys and values swapped. When multiple input keys share
+the same value, the last key encountered wins. Inverting twice only restores
+the original entries when the input values are unique.
 
 ### groupBy(iterable, function_)
 

@@ -182,6 +182,22 @@ test("invertMap swaps keys and values", (t) => {
   );
 });
 
+test("invertMap keeps the last key for duplicate values", (t) => {
+  const original = new Map([
+    ["a", 1],
+    ["b", 2],
+    ["c", 1],
+  ]);
+  t.deepEqual(
+    [...invertMap(original)],
+    [
+      [1, "c"],
+      [2, "b"],
+    ]
+  );
+  t.is(original.size, 3);
+});
+
 test("invertMap returns a new Map", (t) => {
   const original = new Map([["a", 1]]);
   const result = invertMap(original);
