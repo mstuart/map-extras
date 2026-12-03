@@ -18,6 +18,7 @@ const numberMap = new Map([
 expectType<Map<string, number>>(mapValues(numberMap, (value) => value * 2));
 expectType<Map<string, string>>(mapValues(numberMap, (value) => `v${value}`));
 expectType<Map<string, number>>(filterEntries(numberMap, (value) => value > 1));
+expectType<Map<string, number>>(filterEntries(numberMap, (value) => value));
 const mixedValues = new Map<string, number | undefined>([
   ["a", 1],
   ["b", undefined],

@@ -23,7 +23,7 @@ export function mapValues<K, V, U>(
 Create a new Map with entries filtered by a predicate.
 
 @param map - The input Map.
-@param shouldKeep - The predicate function receiving `(value, key)`.
+@param shouldKeep - The synchronous predicate function receiving `(value, key)`. Truthy results retain the entry.
 @returns A new Map with entries that pass the predicate.
 
 @example
@@ -41,7 +41,7 @@ export function filterEntries<K, V, S extends V>(
 ): Map<K, S>;
 export function filterEntries<K, V>(
   map: ReadonlyMap<K, V>,
-  shouldKeep: (value: V, key: K) => boolean
+  shouldKeep: (value: V, key: K) => unknown
 ): Map<K, V>;
 
 /**
