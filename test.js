@@ -72,6 +72,21 @@ test("filterEntries filters by value", (t) => {
   );
 });
 
+test("filterEntries retains entries with truthy predicate results", (t) => {
+  const values = new Map([
+    ["zero", 0],
+    ["one", 1],
+    ["two", 2],
+  ]);
+  t.deepEqual(
+    [...filterEntries(values, (value) => value)],
+    [
+      ["one", 1],
+      ["two", 2],
+    ]
+  );
+});
+
 test("filterEntries filters by key", (t) => {
   const map = new Map([
     ["apple", 1],
