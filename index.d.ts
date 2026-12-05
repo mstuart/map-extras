@@ -46,6 +46,7 @@ export function filterEntries<K, V>(
 
 /**
 Merge multiple Maps into a new Map. Later Maps override earlier ones.
+Keys retain their first insertion position, even when later Maps replace their values.
 
 @param maps - The Maps to merge.
 @returns A new merged Map.

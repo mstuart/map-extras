@@ -149,6 +149,32 @@ test("mergeMap later overrides earlier", (t) => {
   t.is(result.get("x"), 2);
 });
 
+test("mergeMap preserves first-seen key order through overwrites", (t) => {
+  const first = new Map([
+    ["a", 1],
+    ["b", 2],
+  ]);
+  const second = new Map([
+    ["c", 3],
+    ["a", 4],
+  ]);
+  const third = new Map([
+    ["d", 5],
+    ["b", 6],
+    ["c", 7],
+  ]);
+
+  t.deepEqual(
+    [...mergeMap(first, second, third)],
+    [
+      ["a", 4],
+      ["b", 6],
+      ["c", 7],
+      ["d", 5],
+    ]
+  );
+});
+
 test("mergeMap with three maps", (t) => {
   const a = new Map([["a", 1]]);
   const b = new Map([["b", 2]]);
