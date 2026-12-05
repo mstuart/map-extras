@@ -23,7 +23,7 @@ export function mapValues<K, V, U>(
 Create a new Map with entries filtered by a predicate.
 
 @param map - The input Map.
-@param shouldKeep - The predicate function receiving `(value, key)`.
+@param shouldKeep - The synchronous predicate function receiving `(value, key)`. Truthy results retain the entry.
 @returns A new Map with entries that pass the predicate.
 
 @example
@@ -41,11 +41,12 @@ export function filterEntries<K, V, S extends V>(
 ): Map<K, S>;
 export function filterEntries<K, V>(
   map: ReadonlyMap<K, V>,
-  shouldKeep: (value: V, key: K) => boolean
+  shouldKeep: (value: V, key: K) => unknown
 ): Map<K, V>;
 
 /**
 Merge multiple Maps into a new Map. Later Maps override earlier ones.
+Keys retain their first insertion position, even when later Maps replace their values.
 
 @param maps - The Maps to merge.
 @returns A new merged Map.
@@ -70,6 +71,8 @@ export function mergeMap<Maps extends readonly ReadonlyMap<unknown, unknown>[]>(
 
 /**
 Create a new Map with keys and values swapped.
+
+If multiple keys share a value, the last key encountered wins.
 
 @param map - The input Map.
 @returns A new Map with keys and values inverted.

@@ -55,11 +55,13 @@ Returns a new Map with entries where `shouldKeep(value, key)` is truthy.
 
 ### mergeMap(...maps)
 
-Returns a new Map merging all maps. Later maps override earlier ones.
+Returns a new Map merging all maps. Later maps override earlier values without moving existing keys: the result iterates keys in first-seen order across the input maps.
 
 ### invertMap(map)
 
-Returns a new Map with keys and values swapped.
+Returns a new Map with keys and values swapped. When multiple input keys share
+the same value, the last key encountered wins. Inverting twice only restores
+the original entries when the input values are unique.
 
 ### groupBy(iterable, function_)
 

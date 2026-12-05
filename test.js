@@ -72,6 +72,21 @@ test("filterEntries filters by value", (t) => {
   );
 });
 
+test("filterEntries retains entries with truthy predicate results", (t) => {
+  const values = new Map([
+    ["zero", 0],
+    ["one", 1],
+    ["two", 2],
+  ]);
+  t.deepEqual(
+    [...filterEntries(values, (value) => value)],
+    [
+      ["one", 1],
+      ["two", 2],
+    ]
+  );
+});
+
 test("filterEntries filters by key", (t) => {
   const map = new Map([
     ["apple", 1],
@@ -134,6 +149,32 @@ test("mergeMap later overrides earlier", (t) => {
   t.is(result.get("x"), 2);
 });
 
+test("mergeMap preserves first-seen key order through overwrites", (t) => {
+  const first = new Map([
+    ["a", 1],
+    ["b", 2],
+  ]);
+  const second = new Map([
+    ["c", 3],
+    ["a", 4],
+  ]);
+  const third = new Map([
+    ["d", 5],
+    ["b", 6],
+    ["c", 7],
+  ]);
+
+  t.deepEqual(
+    [...mergeMap(first, second, third)],
+    [
+      ["a", 4],
+      ["b", 6],
+      ["c", 7],
+      ["d", 5],
+    ]
+  );
+});
+
 test("mergeMap with three maps", (t) => {
   const a = new Map([["a", 1]]);
   const b = new Map([["b", 2]]);
@@ -180,6 +221,22 @@ test("invertMap swaps keys and values", (t) => {
       [2, "b"],
     ]
   );
+});
+
+test("invertMap keeps the last key for duplicate values", (t) => {
+  const original = new Map([
+    ["a", 1],
+    ["b", 2],
+    ["c", 1],
+  ]);
+  t.deepEqual(
+    [...invertMap(original)],
+    [
+      [1, "c"],
+      [2, "b"],
+    ]
+  );
+  t.is(original.size, 3);
 });
 
 test("invertMap returns a new Map", (t) => {
