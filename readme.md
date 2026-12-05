@@ -1,19 +1,51 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="map-extras — Utility functions for JavaScript Map — mapValues, filterEntries, merge, invert, and groupBy" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="map-extras — Utility functions for JavaScript Map — mapValues, filterEntries, merge, invert, and groupBy"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Utility functions for JavaScript Map — mapValues, filterEntries, merge, invert, and groupBy</strong></p>
+<p align="center">
+  <strong
+    >Utility functions for JavaScript Map — mapValues, filterEntries, merge,
+    invert, and groupBy</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/map-extras/actions/workflows/main.yml"><img src="https://github.com/mstuart/map-extras/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/map-extras"><img src="https://img.shields.io/npm/v/map-extras?label=npm" alt="npm"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
-  <a href="https://deepwiki.com/mstuart/map-extras"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/map-extras"><img src="https://socket.dev/api/badge/npm/package/map-extras" alt="Socket"></a>
+  <a href="https://github.com/mstuart/map-extras/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/map-extras/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/map-extras"
+    ><img src="https://img.shields.io/npm/v/map-extras?label=npm" alt="npm"></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
+  <a href="https://deepwiki.com/mstuart/map-extras"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/map-extras"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/map-extras"
+      alt="Socket"
+    ></a
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,23 +55,33 @@ npm install map-extras
 ## Usage
 
 ```js
-import {mapValues, filterEntries, mergeMap, invertMap, groupBy} from 'map-extras';
+import {
+  mapValues,
+  filterEntries,
+  mergeMap,
+  invertMap,
+  groupBy,
+} from "map-extras";
 
-const prices = new Map([['apple', 1], ['banana', 2], ['cherry', 3]]);
+const prices = new Map([
+  ["apple", 1],
+  ["banana", 2],
+  ["cherry", 3],
+]);
 
-mapValues(prices, value => value * 2);
+mapValues(prices, (value) => value * 2);
 //=> Map { 'apple' => 2, 'banana' => 4, 'cherry' => 6 }
 
-filterEntries(prices, value => value > 1);
+filterEntries(prices, (value) => value > 1);
 //=> Map { 'banana' => 2, 'cherry' => 3 }
 
-mergeMap(prices, new Map([['date', 4]]));
+mergeMap(prices, new Map([["date", 4]]));
 //=> Map { 'apple' => 1, 'banana' => 2, 'cherry' => 3, 'date' => 4 }
 
 invertMap(prices);
 //=> Map { 1 => 'apple', 2 => 'banana', 3 => 'cherry' }
 
-groupBy([1, 2, 3, 4], x => x % 2 === 0 ? 'even' : 'odd');
+groupBy([1, 2, 3, 4], (x) => (x % 2 === 0 ? "even" : "odd"));
 //=> Map { 'odd' => [1, 3], 'even' => [2, 4] }
 ```
 
