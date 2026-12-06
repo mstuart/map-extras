@@ -39,6 +39,10 @@ export function filterEntries<K, V, S extends V>(
   map: ReadonlyMap<K, V>,
   shouldKeep: (value: V, key: K) => value is S
 ): Map<K, S>;
+export function filterEntries<K, V, S extends K>(
+  map: ReadonlyMap<K, V>,
+  shouldKeep: (value: V, key: K) => key is S
+): Map<S, V>;
 export function filterEntries<K, V>(
   map: ReadonlyMap<K, V>,
   shouldKeep: (value: V, key: K) => unknown

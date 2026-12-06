@@ -97,6 +97,22 @@ test("filterEntries filters by key", (t) => {
   t.deepEqual([...result], [["banana", 2]]);
 });
 
+test("filterEntries keeps values unchanged when filtering mixed key types", (t) => {
+  const original = new Map([
+    ["a", true],
+    [2, false],
+    ["b", false],
+  ]);
+  t.deepEqual(
+    [...filterEntries(original, (_value, key) => typeof key === "string")],
+    [
+      ["a", true],
+      ["b", false],
+    ]
+  );
+  t.is(original.size, 3);
+});
+
 test("filterEntries with no matches", (t) => {
   const map = new Map([
     ["a", 1],

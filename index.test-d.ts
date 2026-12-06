@@ -26,6 +26,16 @@ const mixedValues = new Map<string, number | undefined>([
 expectType<Map<string, number>>(
   filterEntries(mixedValues, (value): value is number => value !== undefined)
 );
+const mixedKeys = new Map<string | number, boolean>([
+  ["a", true],
+  [2, false],
+]);
+expectType<Map<string, boolean>>(
+  filterEntries(
+    mixedKeys,
+    (_value, key): key is string => typeof key === "string"
+  )
+);
 expectType<Map<string, number>>(mergeMap(numberMap, new Map([["c", 3]])));
 expectType<Map<number, string>>(invertMap(numberMap));
 const groupFunction = (x: number): string => (x > 1 ? "big" : "small");
