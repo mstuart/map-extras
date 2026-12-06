@@ -94,6 +94,8 @@ Returns a new Map with values transformed by `function_(value, key)`.
 ### filterEntries(map, shouldKeep)
 
 Returns a new Map with entries where `shouldKeep(value, key)` is truthy.
+In TypeScript, a predicate that narrows the key or value type also narrows
+that type in the returned Map.
 
 ### mergeMap(...maps)
 
