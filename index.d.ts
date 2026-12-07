@@ -94,6 +94,7 @@ export function invertMap<K, V>(map: ReadonlyMap<K, V>): Map<V, K>;
 
 /**
 Group items from an iterable by a key function.
+The iterable is consumed once. Groups appear in first-seen key order, and items retain input order within each group. Keys use normal Map equality.
 
 @param iterable - The input iterable.
 @param function_ - The function to compute the group key.
