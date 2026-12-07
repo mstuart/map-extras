@@ -324,6 +324,31 @@ test("groupBy preserves order within groups", (t) => {
   t.deepEqual(result.get("big"), [4, 5, 9]);
 });
 
+test("groupBy consumes a generator once in first-seen group order", (t) => {
+  const firstKey = { name: "same" };
+  const secondKey = { name: "same" };
+  const items = [
+    { key: secondKey, value: "second-one" },
+    { key: firstKey, value: "first-one" },
+    { key: secondKey, value: "second-two" },
+  ];
+  function* source() {
+    yield* items;
+  }
+  const seen = [];
+  const result = groupBy(source(), (item) => {
+    seen.push(item);
+    return item.key;
+  });
+  const keys = [...result.keys()];
+  t.deepEqual(seen, items);
+  t.is(keys.length, 2);
+  t.is(keys[0], secondKey);
+  t.is(keys[1], firstKey);
+  t.deepEqual(result.get(secondKey), [items[0], items[2]]);
+  t.deepEqual(result.get(firstKey), [items[1]]);
+});
+
 // --- return types ---
 
 test("all functions return Map instances", (t) => {

@@ -110,6 +110,9 @@ the original entries when the input values are unique.
 ### groupBy(iterable, function_)
 
 Returns a Map where keys are `function_(item)` results and values are arrays of items.
+Consumes any iterable once, including generators. Groups appear in first-seen
+key order, and items retain their input order within each group. Keys use
+normal Map equality, so distinct object keys remain distinct.
 
 ## Related
 
